@@ -1,0 +1,20 @@
+CHẠY WEBSITE QUẢN LÍ ĐƠN HÀNG TRÊN MÁY KHÁC
+
+Máy Windows cần cài sẵn XAMPP có PHP 8.2 trở lên. Bộ nộp gồm mã nguồn PHP và dữ liệu mẫu để cài vào MySQL trên máy đó.
+
+1. Giải nén file ZIP. Chép thư mục don-hang-php vào htdocs của XAMPP. Nếu XAMPP nằm ở C:\xampp thì file vào web phải là C:\xampp\htdocs\don-hang-php\index.php. Giữ nguyên tên don-hang-php.
+2. Mở XAMPP Control Panel, bấm Start cho Apache và MySQL. Đợi cả hai chuyển sang trạng thái đang chạy.
+3. Mở thư mục vừa chép và bấm đúp CAI-VA-MO-WEB.cmd. Script dùng PHP của XAMPP để tạo đúng 5 bảng, nạp dữ liệu mẫu rồi mở trình duyệt. Nếu trình duyệt chưa mở, vào http://localhost/don-hang-php/
+4. Đăng nhập bằng tài khoản mẫu. Quản trị viên là admin với mật khẩu Admin@123. Nhân viên là nhanvien với mật khẩu Staff@123. Tài khoản mẫu được tạo khi cơ sở dữ liệu trống. Nếu script báo đã có dữ liệu, dùng tài khoản có sẵn trên máy đó.
+5. Kiểm tra: thấy trang Tổng quan, mở Đơn hàng, tìm một mã đơn có sẵn rồi bấm bút chì của đơn Chờ xác nhận để mở form.
+
+NẾU MÁY CÓ CẤU HÌNH KHÁC
+
+- Apache chạy ở cổng khác: dùng URL tương ứng, ví dụ http://localhost:8080/don-hang-php/. Nếu cần thử quên mật khẩu, đặt base_url trong config/auth.php theo URL đó.
+- MySQL đổi cổng hoặc có mật khẩu: sửa host, port, user, pass trong config/database.php trên máy nhận, sau đó chạy lại file .cmd. Mặc định MySQL ở 127.0.0.1:3306 với tài khoản root và mật khẩu trống.
+- Đã có cơ sở dữ liệu tên quan_ly_don_hang của dự án khác: đổi name trong config/database.php sang tên mới, ví dụ quan_ly_don_hang_cuoi_ky, trước khi cài. Các bảng và bản ghi đã tồn tại không bị xóa bởi bộ cài.
+- Nếu không mở được file .cmd, mở CMD và chạy lệnh sau, thay C:\xampp nếu thư mục XAMPP của máy khác:
+  "C:\xampp\php\php.exe" "C:\xampp\htdocs\don-hang-php\database\install.php"
+  Sau đó mở http://localhost/don-hang-php/ trong trình duyệt.
+
+Nhớ thử gói ZIP trên chính máy dùng để chấm trước buổi nộp. Mang theo ZIP và tệp hướng dẫn.
